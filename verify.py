@@ -19,11 +19,13 @@ async def run():
 
         async def send(operation, params, model="fixture-image"):
             message = new_text_message(json.dumps({"model": model, "operation": operation, "input": params}),
-                                       role=Role.ROLE_USER)
+                                       media_type="application/json", role=Role.ROLE_USER)
             request = SendMessageRequest(message=message)
             events = [item async for item in client.send_message(request)]
             assert len(events) == 1, events
-            task, _ = events[0]
+            response = events[0]
+            assert response.HasField("task"), response
+            task = response.task
             assert task.status.state == TaskState.TASK_STATE_COMPLETED
             return json.loads(task.artifacts[0].parts[0].text)
 
