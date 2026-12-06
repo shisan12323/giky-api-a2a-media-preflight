@@ -1,0 +1,40 @@
+{
+  "currency": "USD",
+  "models": [
+    {
+      "slug": "fixture-image",
+      "generationAvailable": true,
+      "parameters": {
+        "text-to-image": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "integer",
+              "enum": [
+                256,
+                512
+              ]
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "size",
+            "prompt"
+          ],
+          "additionalProperties": false
+        },
+        "fixture-remote-schema": {
+          "$ref": "https://schema.example.invalid/blocked"
+        }
+      }
+    },
+    {
+      "slug": "fixture-hidden",
+      "generationAvailable": false,
+      "parameters": {}
+    }
+  ]
+}

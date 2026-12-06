@@ -1,0 +1,18 @@
+name: Verify native A2A catalog preflight
+on: [push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/a2a-venv"
+          "$RUNNER_TEMP/a2a-venv/bin/python" -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Verify native A2A JSON-RPC with networking disabled
+        run: |
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env "PATH=$PATH" "$RUNNER_TEMP/a2a-venv/bin/python" verify.py
